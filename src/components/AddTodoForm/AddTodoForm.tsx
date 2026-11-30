@@ -34,9 +34,10 @@ const {
 
 type Props = {
     setTodos: Dispatch<SetStateAction<Todo[]>>;
+    deleteError: string | null;
 };
 
-const AddTodoForm = ({ setTodos }: Props) => {
+const AddTodoForm = ({ setTodos, deleteError }: Props) => {
     const [formState, formAction, isPending] = useActionState<
         FormState,
         FormData
@@ -74,11 +75,13 @@ const AddTodoForm = ({ setTodos }: Props) => {
 
     const today = new Date().toLocaleDateString('en-CA');
 
+    const errorMessageDisplay =formState.error || deleteError
+
     return (
         <form action={formAction}>
-            {formState.error && (
+            {errorMessageDisplay && (
                 <p className={errorMessageClassName} role="alert">
-                    {formState.error}
+                    {errorMessageDisplay}
                 </p>
             )}
             <div className={todoFormInterfaceClassName}>

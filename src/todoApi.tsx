@@ -35,3 +35,12 @@ export async function addTodo(newTodo: TodoCreate): Promise<Todo> {
 
   return created;
 }
+
+export const deleteTodo = async (id: number) => {
+  const response = await fetch(`${fetchUrl}?id=eq.${id}`, {
+    method: 'DELETE',
+  })
+  if (!response.ok) {
+    throw new Error(`Delete todo failed: HTTP ${response.status}`)
+  }
+}
