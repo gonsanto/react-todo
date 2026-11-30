@@ -5,17 +5,11 @@ const { failedTo, fetchUrl } = constants;
 
 const jsonApplication = 'application/json';
 
-let fetchTodos: Promise<Todo[]> | null = null;
-export function getTodos(): Promise<Todo[]> {
-  if (!fetchTodos) {
-    fetchTodos = fetch(fetchUrl).then((response) => {
-      if (!response.ok) {
-        throw new Error(failedTo.load + response.status);
-      }
-      return response.json();
+export const getTodos = () => {
+    return fetch(fetchUrl).then((response) => {
+      if (!response.ok) throw new Error(failedTo.load + response.status);
+      return response.json() as Promise<Todo[]>;
     });
-  }
-  return fetchTodos;
 }
 
 export async function addTodo(newTodo: TodoCreate): Promise<Todo> {
