@@ -11,109 +11,109 @@ import AddButton from '../AddButton/AddButton';
 import { constants } from '../../constants';
 import { getString, getStringOrNull } from '../../formData';
 const {
-  emptyValue,
-  maxTitleLength,
+    emptyValue,
+    maxTitleLength,
 
-  todoFormInterfaceClassName,
-  todoFormClassName,
+    todoFormInterfaceClassName,
+    todoFormClassName,
 
-  titleInputClassName,
-  titleInputPlaceholder,
-  titleInputAriaLabel,
+    titleInputClassName,
+    titleInputPlaceholder,
+    titleInputAriaLabel,
 
-  dueDateClassName,
-  dueDateAriaLabel,
+    dueDateClassName,
+    dueDateAriaLabel,
 
-  contentInputClassName,
-  contentInputPlaceholder,
-  contentInputAriaLabel,
+    contentInputClassName,
+    contentInputPlaceholder,
+    contentInputAriaLabel,
 
-  errorMessage,
-  errorMessageClassName,
+    errorMessage,
+    errorMessageClassName,
 } = constants;
 
 type Props = {
-  setTodos: Dispatch<SetStateAction<Todo[]>>;
+    setTodos: Dispatch<SetStateAction<Todo[]>>;
 };
 
 const AddTodoForm = ({ setTodos }: Props) => {
-  const [formState, formAction, isPending] = useActionState<
-    FormState,
-    FormData
-  >(
-    async (_previousState, formData) => {
-      const title = getString(formData, 'title');
-      const due_date = getStringOrNull(formData, 'due_date');
-      const content = getString(formData, 'content');
+    const [formState, formAction, isPending] = useActionState<
+        FormState,
+        FormData
+    >(
+        async (_previousState, formData) => {
+            const title = getString(formData, 'title');
+            const due_date = getStringOrNull(formData, 'due_date');
+            const content = getString(formData, 'content');
 
-      const values = { title, due_date: due_date ?? emptyValue, content };
+            const values = { title, due_date: due_date ?? emptyValue, content };
 
-      if (!title) {
-        return { error: errorMessage.title, values };
-      }
+            if (!title) {
+                return { error: errorMessage.title, values };
+            }
 
-      if (title.length > maxTitleLength) {
-        return { error: errorMessage.lengthError, values };
-      }
+            if (title.length > maxTitleLength) {
+                return { error: errorMessage.lengthError, values };
+            }
 
-      if (due_date && due_date < today) {
-        return { error: errorMessage.dueDate, values };
-      }
+            if (due_date && due_date < today) {
+                return { error: errorMessage.dueDate, values };
+            }
 
-      try {
-        const createdTodo = await addTodo({ title, due_date, content });
-        setTodos((prev) => [...prev, createdTodo]);
+            try {
+                const createdTodo = await addTodo({ title, due_date, content });
+                setTodos((prev) => [...prev, createdTodo]);
 
-        return { error: null, values: emptyFormValues }; // clear the form and return no error
-      } catch (error) {
-        return { error: errorMessage.add, values }; // keep the form and return the error
-      }
-    },
-    { error: null, values: emptyFormValues },
-  );
+                return { error: null, values: emptyFormValues }; // clear the form and return no error
+            } catch (error) {
+                return { error: errorMessage.add, values }; // keep the form and return the error
+            }
+        },
+        { error: null, values: emptyFormValues },
+    );
 
-  const today = new Date().toLocaleDateString('en-CA');
+    const today = new Date().toLocaleDateString('en-CA');
 
-  return (
-    <form action={formAction}>
-      {formState.error && (
-        <p className={errorMessageClassName} role="alert">
-          {formState.error}
-        </p>
-      )}
-      <div className={todoFormInterfaceClassName}>
-        <div className={todoFormClassName}>
-          <input
-            className={titleInputClassName}
-            placeholder={titleInputPlaceholder}
-            name={'title'}
-            disabled={isPending}
-            defaultValue={formState.values.title}
-            aria-label={titleInputAriaLabel}
-            maxLength={maxTitleLength}
-          />
-          <input
-            type="date"
-            className={dueDateClassName}
-            name={'due_date'}
-            disabled={isPending}
-            defaultValue={formState.values.due_date}
-            aria-label={dueDateAriaLabel}
-            min={today}
-          />
-          <AddButton />
-        </div>
-        <textarea
-          className={contentInputClassName}
-          placeholder={contentInputPlaceholder}
-          name={'content'}
-          disabled={isPending}
-          defaultValue={formState.values.content}
-          aria-label={contentInputAriaLabel}
-        />
-      </div>
-    </form>
-  );
+    return (
+        <form action={formAction}>
+            {formState.error && (
+                <p className={errorMessageClassName} role="alert">
+                    {formState.error}
+                </p>
+            )}
+            <div className={todoFormInterfaceClassName}>
+                <div className={todoFormClassName}>
+                    <input
+                        className={titleInputClassName}
+                        placeholder={titleInputPlaceholder}
+                        name={'title'}
+                        disabled={isPending}
+                        defaultValue={formState.values.title}
+                        aria-label={titleInputAriaLabel}
+                        maxLength={maxTitleLength}
+                    />
+                    <input
+                        type="date"
+                        className={dueDateClassName}
+                        name={'due_date'}
+                        disabled={isPending}
+                        defaultValue={formState.values.due_date}
+                        aria-label={dueDateAriaLabel}
+                        min={today}
+                    />
+                    <AddButton />
+                </div>
+                <textarea
+                    className={contentInputClassName}
+                    placeholder={contentInputPlaceholder}
+                    name={'content'}
+                    disabled={isPending}
+                    defaultValue={formState.values.content}
+                    aria-label={contentInputAriaLabel}
+                />
+            </div>
+        </form>
+    );
 };
 
 export default AddTodoForm;
