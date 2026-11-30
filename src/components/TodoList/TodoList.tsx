@@ -1,40 +1,31 @@
 import './TodoList.css';
-import type { Todos } from '../TodoItem/types';
 
-import { use, useState } from 'react';
+import type { Todo } from '../../types';
 import { TodoItem } from '../TodoItem/TodoItem';
 
 import { constants } from '../../constants';
-const { fetchUrl, noTaskText, todoListKey, todoListClassName, failedTo } =
-  constants;
+const { noTaskText, noTaskClassName, todoListClassName } = constants;
 
-let fetchTodos: Promise<Todos[]> | null = null;
-function getTodos() {
-  if (!fetchTodos) {
-    fetchTodos = fetch(fetchUrl).then((response) => {
-      if (!response.ok) {
-        throw new Error(failedTo.load + response.status);
-      }
-      return response.json();
-    });
+type Props = {
+  todos: Todo[] | null;
+};
+
+const TodoList = ({ todos }: Props) => {
+  if (todos === null) {
+    return <p className={noTaskClassName}>{noTaskText}</p>;
   }
-  return fetchTodos;
-}
-
-export const TodoList = () => {
-  const initialTodos: Todos[] = use(getTodos());
-
-  const [todos] = useState<Todos[]>(initialTodos);
 
   if (todos.length < 1) {
-    return <p>{noTaskText}</p>;
-  } else {
-    return (
-      <ul key={todoListKey} className={todoListClassName}>
-        {todos.map((t) => (
-          <TodoItem key={t.id} title={t.title} />
-        ))}
-      </ul>
-    );
+    return <p className={noTaskClassName}>{noTaskText}</p>;
   }
+
+  return (
+    <ul className={todoListClassName}>
+      {todos.map((t) => (
+        <TodoItem key={t.id} todo={t} />
+      ))}
+    </ul>
+  );
 };
+
+export default TodoList;

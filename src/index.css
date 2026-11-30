@@ -1,13 +1,53 @@
+:root {
+  --background: linear-gradient(to bottom, #020917, #101725);
+  --itemBackgroundColor: #dee2e6;
+
+  --borderColor: #21252980;
+  --dividerColor: #ced4da;
+
+  --interfaceColor: #ededed;
+  --listColor: #fff;
+
+  --errorMessageColor: red;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
+  padding: 0;
   margin: 0;
   font-family: arial, sans-serif;
-  background-image: linear-gradient(to bottom, #020917, #101725);
+  background-image: var(--background);
 }
 
 h1 {
   color: #fff;
+}
+
+input,
+button,
+textarea {
+  border-radius: 0.32rem;
+  border: solid;
+}
+
+input,
+textarea {
+  border: 0.12rem solid;
+}
+
+button {
+  border: 0.15rem solid;
+}
+
+li {
+  display: flex;
+  word-break: break-all;
+  margin-right: 0.75rem;
+}
+
+span {
+  min-width: fit-content;
 }

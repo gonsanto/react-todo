@@ -12,8 +12,20 @@
   font-weight: 700;
 }
 
-.background p {
-  font-size: 1.2rem;
-  font-weight: 400;
-  opacity: 0.5;
+.todos-load--error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.todos-load--error p {
+  color: whitesmoke;
+  font-weight: 700;
+}
+
+.todos-load--error button {
+  padding: 0.5rem 1rem;
+  width: fit-content;
+  cursor: pointer;
+  color: black;
 }

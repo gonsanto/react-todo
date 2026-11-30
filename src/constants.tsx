@@ -1,21 +1,57 @@
 export const constants = {
-  noTaskText: 'No tasks to complete.',
+  emptyValue: '',
+  maxTitleLength: 250,
+
+  noTaskText: 'Add a new task to start your todo list.',
   suspenseFallback: 'Loading todos...',
   errorBoundaryFallback: 'Failed to load todos.',
 
   spinnerClassName: 'spinner',
   overlayClassName: 'overlay',
+  errorMessageClassName: 'error-message',
+  dividerClassName: 'divider',
+  noTaskClassName: 'no-task',
 
   fetchUrl: 'https://api.todos.in.jt-lab.ch/todos',
-
-  todoListKey: 'todo-list',
+  jsonApplication: 'application/json',
 
   mainClassName: 'background',
+  errorBoundaryClassName: 'todos-load--error',
   todoInterfaceClassName: 'todo-interface',
+  todoFormInterfaceClassName: 'input-interface',
+  todoFormClassName: 'todo-form',
   todoListClassName: 'todo-list',
   todoItemClassName: 'todo-item',
 
+  titleInputClassName: 'title-input',
+  dueDateClassName: 'due-date-input',
+  contentInputClassName: 'content-input',
+  addButtonClassName: 'add-button',
+
+  titleInputPlaceholder: 'Enter task title..',
+  contentInputPlaceholder: 'Add details (optional)',
+
+  titleInputAriaLabel: 'text input',
+  dueDateAriaLabel: 'date input',
+  addButtonAriaLabel: 'add todo button',
+  contentInputAriaLabel: 'task description',
+  todoItemAriaLabel: 'task title',
+
+  addButtonText: 'Add',
+  addButtonPendingText: 'Saving...',
+  noDueDateText: 'no due date',
+
+  errorMessage: {
+    title: 'Title is required !',
+    dueDate: 'Due date cannot be in the past !',
+    lengthError: `Title is too long (max 250 characters) !`,
+
+    add: 'Could not add todo to the server.',
+    load: 'Could not load todos from the server.',
+  },
+
   failedTo: {
     load: 'Failed to load todos from the server:',
+    add: 'Failed to add todos to the server:',
   },
 };
