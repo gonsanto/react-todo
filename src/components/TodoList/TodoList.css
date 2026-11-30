@@ -1,11 +1,14 @@
 .todo-list {
   display: flex;
-  align-items: center;
   flex-direction: column;
   width: 52.5rem;
   padding: 1.25rem;
   gap: 1.25rem;
-  border: 0.15rem solid #21252980;
+  border: 0.15rem solid var(--borderColor);
   border-radius: 0.5rem;
-  background-color: #fff;
+  background-color: var(--listColor);
+}
+
+.no-task {
+  margin: 0.625rem 0 0 0;
 }

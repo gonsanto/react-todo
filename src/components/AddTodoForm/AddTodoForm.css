@@ -1,0 +1,51 @@
+.input-interface {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.todo-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.content-input {
+    align-content: center;
+    min-height: 2.6rem;
+    max-height: 5.1rem;
+    min-width: 52rem;
+    max-width: 52rem;
+    padding-inline-start: 0.5rem;
+}
+
+.input-interface input,
+.input-interface textarea {
+    height: 2.6rem;
+    border-color: var(--borderColor);
+}
+
+.title-input {
+    padding-inline-start: 0.5rem;
+    padding-inline-end: 0.5rem;
+    width: 30rem;
+}
+
+.due-date-input {
+    max-width: 8.75rem;
+    padding-inline-start: 0.2rem;
+}
+
+.due-date-input::-webkit-calendar-picker-indicator {
+    width: 1.2rem;
+    height: 1.2rem;
+    padding-inline-end: 1rem;
+}
+
+.error-message {
+    line-height: 0;
+    margin-bottom: 1rem;
+    margin-top: -1rem;
+    color: var(--errorMessageColor);
+}

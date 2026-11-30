@@ -1,0 +1,5 @@
+.add-button {
+    height: 85%;
+    padding: 0.531rem 0.5rem;
+    border-color: var(--borderColor);
+}

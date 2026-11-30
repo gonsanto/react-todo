@@ -1,24 +1,29 @@
-import './Interface.css';
+import "./Interface.css";
+import type { Todo } from "../../types";
 
-import { TodoList } from '../TodoList/TodoList';
-import { Suspense } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
+import { useState } from "react";
 
-import { constants } from '../../constants';
-import { Spinner } from '../Spinner/Spinner';
-const { todoInterfaceClassName, errorBoundaryFallback } = constants;
+import AddTodoForm from "../AddTodoForm/AddTodoForm";
+import TodoList from "../TodoList/TodoList";
 
-const Interface = () => {
+import { constants } from "../../constants";
+const { todoInterfaceClassName, dividerClassName } = constants;
+
+type Props = {
+  initialTodos: Todo[];
+};
+
+const Interface = ({ initialTodos }: Props) => {
+  const [todos, setTodos] = useState<Todo[]>(initialTodos);
+
   return (
     <section>
-      <h1>ReacTodo</h1>
+      <h1>React Todo</h1>
       <div>
         <div className={todoInterfaceClassName}>
-          <ErrorBoundary fallback={<div>{errorBoundaryFallback}</div>}>
-            <Suspense fallback={<Spinner />}>
-              <TodoList />
-            </Suspense>
-          </ErrorBoundary>
+          <AddTodoForm setTodos={setTodos} />
+          <hr className={dividerClassName}/>
+          <TodoList todos={todos} setTodos={setTodos} />
         </div>
       </div>
     </section>
