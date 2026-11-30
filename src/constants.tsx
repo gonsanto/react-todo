@@ -16,12 +16,13 @@ export const constants = {
   jsonApplication: 'application/json',
 
   mainClassName: 'background',
+  errorBoundaryClassName: 'todos-load--error',
   todoInterfaceClassName: 'todo-interface',
   todoFormInterfaceClassName: 'input-interface',
   todoFormClassName: 'todo-form',
   todoListClassName: 'todo-list',
   todoItemClassName: 'todo-item',
-  
+
   titleInputClassName: 'title-input',
   dueDateClassName: 'due-date-input',
   contentInputClassName: 'content-input',
@@ -36,7 +37,6 @@ export const constants = {
   contentInputAriaLabel: 'task description',
   todoItemAriaLabel: 'task title',
 
-
   addButtonText: 'Add',
   addButtonPendingText: 'Saving...',
   noDueDateText: 'no due date',
@@ -45,8 +45,9 @@ export const constants = {
     title: 'Title is required !',
     dueDate: 'Due date cannot be in the past !',
     lengthError: `Title is too long (max 250 characters) !`,
-    
+
     add: 'Could not add todo to the server.',
+    load: 'Could not load todos from the server.',
   },
 
   failedTo: {

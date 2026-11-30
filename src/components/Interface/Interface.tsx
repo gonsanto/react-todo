@@ -1,12 +1,12 @@
-import "./Interface.css";
-import type { Todo } from "../../types";
+import './Interface.css';
+import type { Todo } from '../../types';
 
-import { useState } from "react";
+import { useState } from 'react';
 
-import AddTodoForm from "../AddTodoForm/AddTodoForm";
-import TodoList from "../TodoList/TodoList";
+import AddTodoForm from '../AddTodoForm/AddTodoForm';
+import TodoList from '../TodoList/TodoList';
 
-import { constants } from "../../constants";
+import { constants } from '../../constants';
 const { todoInterfaceClassName, dividerClassName } = constants;
 
 type Props = {
@@ -22,8 +22,8 @@ const Interface = ({ initialTodos }: Props) => {
       <div>
         <div className={todoInterfaceClassName}>
           <AddTodoForm setTodos={setTodos} />
-          <hr className={dividerClassName}/>
-          <TodoList todos={todos} setTodos={setTodos} />
+          <hr className={dividerClassName} />
+          <TodoList todos={todos} />
         </div>
       </div>
     </section>

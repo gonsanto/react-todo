@@ -3,7 +3,7 @@
   --itemBackgroundColor: #dee2e6;
 
   --borderColor: #21252980;
-  --dividerColor: #CED4DA;
+  --dividerColor: #ced4da;
 
   --interfaceColor: #ededed;
   --listColor: #fff;
@@ -19,7 +19,7 @@ body {
   padding: 0;
   margin: 0;
   font-family: arial, sans-serif;
-  background-image: var(--background)
+  background-image: var(--background);
 }
 
 h1 {
@@ -45,7 +45,7 @@ button {
 li {
   display: flex;
   word-break: break-all;
-  margin-right: .75rem;
+  margin-right: 0.75rem;
 }
 
 span {

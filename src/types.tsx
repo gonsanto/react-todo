@@ -21,8 +21,8 @@ export type FormState = {
   };
 };
 
-export const emptyFormValues: FormState["values"] = {
-  title: "",
-  due_date: "",
-  content: "",
+export const emptyFormValues: FormState['values'] = {
+  title: '',
+  due_date: '',
+  content: '',
 };

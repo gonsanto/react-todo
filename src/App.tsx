@@ -1,44 +1,48 @@
-import './App.css'
+import './App.css';
+import { Suspense, use, useState, startTransition } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 
-import { Suspense, use } from "react";
+import type { Todo } from './types';
 
-import Interface from "./components/Interface/Interface";
-import Spinner from "./components/Spinner/Spinner";
-import { constants } from "./constants";
-import type { Todo } from "./types";
+import Interface from './components/Interface/Interface';
+import Spinner from './components/Spinner/Spinner';
 
-const { fetchUrl, failedTo, mainClassName } = constants;
+import { getTodos } from './todoApi';
 
-let fetchTodos: Promise<Todo[]> | null = null;
-function getTodos(): Promise<Todo[]> {
-  
-  if (!fetchTodos) {
-    fetchTodos = fetch(fetchUrl).then((response) => {
-      if (!response.ok) {
-        throw new Error(failedTo.load + response.status);
-      }
-      return response.json() as Promise<Todo[]>;
-    });
-  }
-  return fetchTodos;
-}
+import { constants } from './constants';
+const { mainClassName, errorMessage, errorBoundaryClassName } = constants;
 
-const AppContent = () => {
-  const initialTodos = use(getTodos());
-
-  return <Interface initialTodos={initialTodos}/>
-}
+const AppContent = ({ todosPromise }: { todosPromise: Promise<Todo[]> }) => {
+  const initialTodos = use(todosPromise);
+  return <Interface initialTodos={initialTodos} />;
+};
 
 const App = () => {
+  const [todosPromise, setTodosPromise] = useState(() => getTodos());
+
+  const handleRetry = () => {
+    startTransition(() => {
+      setTodosPromise(getTodos());
+    });
+  };
 
   return (
     <main className={mainClassName}>
-
-      <Suspense fallback={<Spinner />}>
-        <AppContent />
-      </Suspense>
+      <ErrorBoundary
+        resetKeys={[todosPromise]}
+        fallbackRender={() => (
+          <div className={errorBoundaryClassName}>
+            <p>{errorMessage.load} </p>
+            <button onClick={handleRetry}>Try again</button>
+          </div>
+        )}
+      >
+        <Suspense fallback={<Spinner />}>
+          <AppContent todosPromise={todosPromise} />
+        </Suspense>
+      </ErrorBoundary>
     </main>
   );
-}
+};
 
 export default App;
