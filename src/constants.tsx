@@ -27,6 +27,7 @@ export const constants = {
   dueDateClassName: 'due-date-input',
   contentInputClassName: 'content-input',
   addButtonClassName: 'add-button',
+  deleteButtonClassName: 'delete-button',
 
   titleInputPlaceholder: 'Enter task title..',
   contentInputPlaceholder: 'Add details (optional)',
@@ -36,10 +37,12 @@ export const constants = {
   addButtonAriaLabel: 'add todo button',
   contentInputAriaLabel: 'task description',
   todoItemAriaLabel: 'task title',
+  deleteButtonAriaLabel: 'delete task button',
 
+  noDueDateText: 'no due date',
   addButtonText: 'Add',
   addButtonPendingText: 'Saving...',
-  noDueDateText: 'no due date',
+  deleteButtonText: 'x',
 
   errorMessage: {
     title: 'Title is required !',
@@ -48,10 +51,12 @@ export const constants = {
 
     add: 'Could not add todo to the server.',
     load: 'Could not load todos from the server.',
+    delete: 'Could not delete todos from the server.',
   },
 
   failedTo: {
     load: 'Failed to load todos from the server:',
     add: 'Failed to add todos to the server:',
+    delete: 'Failed to delete todo:',
   },
 };

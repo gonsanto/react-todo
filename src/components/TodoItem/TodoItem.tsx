@@ -2,40 +2,49 @@ import "./TodoItem.css";
 
 import type { Todo } from "../../types";
 
+import DeleteButton from "../DeleteButton/DeleteButton";
+
 import { constants } from "../../constants";
 const {
   todoItemClassName,
+
   noDueDateText,
   dueDateClassName,
+
   todoItemAriaLabel,
+
 } = constants;
 
 type Props = {
   todo: Todo;
+  onDelete: (formData: FormData) => Promise<void>
 };
 
 const formatDate = (date: string | null) => {
-  if (date) { 
+  if (date) {
     return date.split('-').reverse().join('-')
   }
   return null
 }
 
-export const TodoItem = ({ todo }: Props) => {
-  let { title, due_date, content } = todo;
+export const TodoItem = ({ todo, onDelete }: Props) => {
+  let { id, title, due_date, content } = todo;
 
   let formatedDate = formatDate(due_date)
 
   return (
     <li
-      className={todoItemClassName}
       aria-label={todoItemAriaLabel}
     >
-      <div>
-        <span>{title}</span>
-        {content ? <p>{content}</p> : null}
-      </div>
-      {due_date ? <p className={dueDateClassName}>{formatedDate}</p> : <p>{noDueDateText}</p>}
+      <form action={onDelete} className={todoItemClassName}>
+        <input type="hidden" name='id' value={id} />
+        <div>
+          <span>{title}</span>
+          {content ? <p>{content}</p> : null}
+        </div>
+        {due_date ? <p className={dueDateClassName}>{formatedDate}</p> : <p>{noDueDateText}</p>}
+        <DeleteButton />
+      </form>
     </li>
   );
 };

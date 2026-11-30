@@ -8,9 +8,10 @@ const { noTaskText, noTaskClassName, todoListClassName } = constants;
 
 type Props = {
   todos: Todo[] | null;
+  onDelete: (formData: FormData) => Promise<void>
 };
 
-const TodoList = ({ todos }: Props) => {
+const TodoList = ({ todos, onDelete }: Props) => {
   if (todos === null) {
     return <p className={noTaskClassName}>{noTaskText}</p>;
   }
@@ -22,7 +23,7 @@ const TodoList = ({ todos }: Props) => {
   return (
     <ul className={todoListClassName}>
       {todos.map((t) => (
-        <TodoItem key={t.id} todo={t} />
+        <TodoItem key={t.id} todo={t} onDelete={onDelete} />
       ))}
     </ul>
   );
