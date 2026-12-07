@@ -12,7 +12,7 @@ const ErrorMessage = ({ errors }: Props) => {
     if (activeErrors.length === 0) return null
 
     return (
-        <div className={errorMessageClassName}>
+        <div className={errorMessageClassName} role={"alert"}>
             {activeErrors.map((error, index) => (
                 <p key={index}>{error}</p>
             ))}

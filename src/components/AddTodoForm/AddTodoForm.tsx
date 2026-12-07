@@ -55,8 +55,8 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
             const title = getString(formData, 'title');
             const due_date = getStringOrNull(formData, 'due_date');
             const content = getString(formData, 'content');
-            
-            const dueDateInPast = Booleandue_date && due_date < today
+
+            const dueDateInPast = due_date && due_date < today
             const values = { title, due_date: due_date ?? emptyValue, content };
 
             if (!title) {
@@ -114,7 +114,7 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
                         aria-label={titleInputAriaLabel}
                         maxLength={maxTitleLength}
                         defaultValue={formState.values.title}
-                        onChange={(e) => { setIsTypingTitle( e.target.value.trim().length > 0 ) }}
+                        onChange={(e) => { setIsTypingTitle(e.target.value.trim().length > 0) }}
                     />
                     <input
                         type="date"
@@ -126,7 +126,7 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
                         defaultValue={formState.values.due_date}
                         min={today}
 
-                        onChange={(e) => { setIsTypingDate(e.target.value >= today)}}
+                        onChange={(e) => { setIsTypingDate(e.target.value >= today) }}
                     />
                     <AddButton />
                 </div>
