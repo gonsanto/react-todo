@@ -6,10 +6,10 @@ const { failedTo, fetchUrl } = constants;
 const jsonApplication = 'application/json';
 
 export const getTodos = () => {
-    return fetch(fetchUrl).then((response) => {
-      if (!response.ok) throw new Error(failedTo.load + response.status);
-      return response.json() as Promise<Todo[]>;
-    });
+  return fetch(fetchUrl).then((response) => {
+    if (!response.ok) throw new Error(failedTo.load + response.status);
+    return response.json() as Promise<Todo[]>;
+  });
 }
 
 export async function addTodo(newTodo: TodoCreate): Promise<Todo> {
@@ -37,7 +37,7 @@ export async function addTodo(newTodo: TodoCreate): Promise<Todo> {
 }
 
 export const deleteTodo = async (id: number) => {
-  const response = await fetch(`${fetchUrl}?id=eq${id}`, {
+  const response = await fetch(`${fetchUrl}?id=eq.${id}`, {
     method: 'DELETE',
   })
   if (!response.ok) {
