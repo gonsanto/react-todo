@@ -1,7 +1,7 @@
 import type { Todo, TodoCreate } from './types';
 
 import { constants } from './constants';
-const { failedTo, fetchUrl } = constants;
+const { failedTo, fetchUrl, api } = constants;
 
 const jsonApplication = 'application/json';
 
@@ -23,14 +23,14 @@ export async function addTodo(newTodo: TodoCreate): Promise<Todo> {
   });
 
   if (!response.ok) {
-    throw new Error(`Create todo failed: HTTP ${response.status}`);
+    throw new Error(`${api.POST} ${response.status}`);
   }
 
   const rows: Todo[] = await response.json();
   const created = rows[0];
 
   if (!created) {
-    throw new Error('API returned an empty array');
+    throw new Error(api.emptyArray);
   }
 
   return created;
@@ -41,6 +41,6 @@ export const deleteTodo = async (id: number) => {
     method: 'DELETE',
   })
   if (!response.ok) {
-    throw new Error(`Delete todo failed: HTTP ${response.status}`)
+    throw new Error(`${api.DELETE} ${response.status}`)
   }
 }

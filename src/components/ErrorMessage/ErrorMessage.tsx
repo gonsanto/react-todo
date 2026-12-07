@@ -7,15 +7,15 @@ type Props = {
 }
 
 const ErrorMessage = ({ errors }: Props) => {
-    const activeErrors = errors.filter(Boolean) as string[]
-
-    if (activeErrors.length === 0) return null
+    const hasErrors = errors.some(Boolean) // check if any of the elements inside errors are valid
+    if (!hasErrors) return null            // if none are valid
 
     return (
         <div className={errorMessageClassName} role={"alert"}>
-            {activeErrors.map((error, index) => (
-                <p key={index}>{error}</p>
-            ))}
+            {errors.map((error, index) => {
+                if (!error) return null;
+                return <p key={index}>{error}</p>
+            })}
         </div>
     )
 }

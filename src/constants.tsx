@@ -63,4 +63,10 @@ export const constants = {
     add: 'Failed to add todos to the server:',
     delete: 'Failed to delete todo:',
   },
+
+  api: {
+    POST: 'Create todo failed: HTTP:',
+    emptyArray: 'API returned an empty array',
+    DELETE: 'Delete todo failed: HTTP:',
+  },
 };
