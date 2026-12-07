@@ -29,7 +29,7 @@ const Interface = ({ initialTodos }: Props) => {
       await deleteTodo(id);
       setTodos(prev => prev.filter((todo) => todo.id !== id));
     } catch (error) {
-      console.error(failedTo.add + error)
+      console.error(`${failedTo.delete} ${error}`)
       setDeleteError(errorMessage.delete)
     }
   }

@@ -14,8 +14,3 @@ export function getStringOrNull(
   if (typeof value !== 'string') return null;
   return value === emptyValue ? null : value;
 }
-
-export function getNumber(formData: FormData, key: string): number{
-  const value = formData.get(key);
-  return typeof value === 'number' ? value : 0
-}

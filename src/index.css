@@ -4,11 +4,13 @@
 
   --borderColor: #21252980;
   --dividerColor: #ced4da;
-
+  
   --interfaceColor: #ededed;
   --listColor: #fff;
+  
+  --errorColor: red;
 
-  --errorMessageColor: red;
+  --borderRadius: 0.32rem;
 }
 
 * {
@@ -29,7 +31,7 @@ h1 {
 input,
 button,
 textarea {
-  border-radius: 0.32rem;
+  border-radius: var(--borderRadius);
   border: solid;
 }
 
@@ -45,7 +47,6 @@ button {
 li {
   display: flex;
   word-break: break-all;
-  margin-right: 0.75rem;
 }
 
 span {

@@ -11,6 +11,7 @@ export const constants = {
   errorMessageClassName: 'error-message',
   dividerClassName: 'divider',
   noTaskClassName: 'no-task',
+  hasErrorClassName: 'input--error',
 
   fetchUrl: 'https://api.todos.in.jt-lab.ch/todos',
   jsonApplication: 'application/json',
@@ -24,7 +25,8 @@ export const constants = {
   todoItemClassName: 'todo-item',
 
   titleInputClassName: 'title-input',
-  dueDateClassName: 'due-date-input',
+  dueDateInputClassName: 'due-date-input',
+  dueDateClassName: 'due-date',
   contentInputClassName: 'content-input',
   addButtonClassName: 'add-button',
   deleteButtonClassName: 'delete-button',
@@ -47,7 +49,9 @@ export const constants = {
   errorMessage: {
     title: 'Title is required !',
     dueDate: 'Due date cannot be in the past !',
-    lengthError: `Title is too long (max 250 characters) !`,
+    inputs: 'Title is required ! Due date cannot be in the past !',
+    lengthError: 'Title is too long (max 250 characters) !',
+    lengthAndDate: 'Title is too long (max 250 characters) ! Due date cannot be in the past !',
 
     add: 'Could not add todo to the server.',
     load: 'Could not load todos from the server.',
