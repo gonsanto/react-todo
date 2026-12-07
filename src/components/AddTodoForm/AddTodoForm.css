@@ -43,9 +43,7 @@
   padding-inline-end: 1rem;
 }
 
-.error-message {
-  line-height: 0;
-  margin-bottom: 1rem;
-  margin-top: -1rem;
-  color: var(--errorMessageColor);
+.input-interface .input--error {
+  border-color: var(--errorColor);
+  outline: 0.15rem solid var(--errorColor);
 }

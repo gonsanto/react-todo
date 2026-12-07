@@ -1,6 +1,7 @@
 .todo-item {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   text-align: left;
   width: 100%;
   min-height: 2.813rem;
@@ -16,7 +17,7 @@
 }
 
 .todo-item p {
-  margin: 0;
+  margin: 0 0 0 auto;
   font-size: 0.9rem;
   font-weight: 400;
   opacity: 0.5;

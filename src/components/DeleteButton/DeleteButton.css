@@ -1,0 +1,8 @@
+.delete-button {
+  font-size: larger;
+  height: fit-content;
+  width: fit-content;
+  cursor: pointer;
+  border: none;
+  background-color: var(--itemBackgroundColor);
+}
