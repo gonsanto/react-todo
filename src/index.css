@@ -1,31 +1,36 @@
 :root {
+  --primaryColor: black;
+  --secondaryColor: rgba(0, 0, 0, 0.5);
   --background: linear-gradient(to bottom, #020917, #101725);
   --itemBackgroundColor: #dee2e6;
 
   --borderColor: #21252980;
   --dividerColor: #ced4da;
-  
+
   --interfaceColor: #ededed;
   --listColor: #fff;
-  
+
   --errorColor: red;
 
   --borderRadius: 0.32rem;
 }
 
 * {
+  padding: 0;
+  margin: 0;
   box-sizing: border-box;
+  font-family: arial;
 }
 
 body {
   padding: 0;
   margin: 0;
-  font-family: arial, sans-serif;
   background-image: var(--background);
 }
 
 h1 {
   color: #fff;
+  margin-bottom: 2rem;
 }
 
 input,

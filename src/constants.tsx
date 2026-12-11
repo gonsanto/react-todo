@@ -1,51 +1,94 @@
 export const constants = {
-  emptyValue: '',
   maxTitleLength: 250,
-
-  noTaskText: 'Add a new task to start your todo list.',
-  suspenseFallback: 'Loading todos...',
-  errorBoundaryFallback: 'Failed to load todos.',
-
-  spinnerClassName: 'spinner',
-  overlayClassName: 'overlay',
-  errorMessageClassName: 'error-message',
-  dividerClassName: 'divider',
-  noTaskClassName: 'no-task',
-  hasErrorClassName: 'input--error',
+  today: new Date().toLocaleDateString('en-CA'),
 
   fetchUrl: 'https://api.todos.in.jt-lab.ch/todos',
   jsonApplication: 'application/json',
 
+  // App
+
   mainClassName: 'background',
-  errorBoundaryClassName: 'todos-load--error',
+
+  // Interface
+
   todoInterfaceClassName: 'todo-interface',
+
+  noTaskClassName: 'no-task',
+  dividerClassName: 'divider',
+
+  errorBoundaryClassName: 'todos-load--error',
+
+  errorBoundaryFallback: 'Failed to load todos.',
+  suspenseFallback: 'Loading todos...',
+
+  // Spinner
+
+  overlayClassName: 'overlay',
+  spinnerClassName: 'spinner',
+
+
+  // ErrorMessage
+
+  // AddTodoForm
+
+  errorMessageClassName: 'error-message',
+  hasErrorClassName: 'input--error',
+
   todoFormInterfaceClassName: 'input-interface',
   todoFormClassName: 'todo-form',
-  todoListClassName: 'todo-list',
-  todoItemClassName: 'todo-item',
 
   titleInputClassName: 'title-input',
   dueDateInputClassName: 'due-date-input',
-  dueDateClassName: 'due-date',
   contentInputClassName: 'content-input',
-  addButtonClassName: 'add-button',
-  deleteButtonClassName: 'delete-button',
 
   titleInputPlaceholder: 'Enter task title..',
   contentInputPlaceholder: 'Add details (optional)',
 
   titleInputAriaLabel: 'text input',
-  dueDateAriaLabel: 'date input',
-  addButtonAriaLabel: 'add todo button',
+  dueDateInputAriaLabel: 'date input',
   contentInputAriaLabel: 'task description',
-  todoItemAriaLabel: 'task title',
-  deleteButtonAriaLabel: 'delete task button',
 
   noDueDateText: 'no due date',
+
+  // AddButton
+
+  addButtonClassName: 'add-button',
+  addButtonAriaLabel: 'add todo button',
   addButtonText: 'Add',
   addButtonPendingText: 'Saving...',
+
+  // TodoList
+  todoListClassName: 'todo-list',
+
+  noTaskText: 'Add a new task to start your todo list.',
+
+
+  // TodoItem
+  todoItemClassName: 'todo-item',
+  isEditingClassName: '--edit',
+
+  titleValueName: 'title',
+  dueDateValueName: 'due_date',
+  contentValueName: 'content',
+
+  titleClassName: 'todo-title',
+  dueDateClassName: 'due-date',
+  contentClassName: 'content-text',
+  checkboxClassName: 'checkbox',
+
+  titleAriaLabel: 'task title',
+  dueDateAriaLabel: 'task due date',
+  contentAriaLabel: 'task details',
+
+  emptyContentPlaceholder: 'Add details...',
+
+  // DeleteButton
+
+  deleteButtonClassName: 'delete-button',
+  deleteButtonAriaLabel: 'delete task button',
   deleteButtonText: 'x',
 
+  // Error messages
   errorMessage: {
     title: 'Title is required !',
     dueDate: 'Due date cannot be in the past !',
@@ -62,11 +105,13 @@ export const constants = {
     load: 'Failed to load todos from the server:',
     add: 'Failed to add todos to the server:',
     delete: 'Failed to delete todo:',
+    update: 'Failed to update todo:',
   },
 
   api: {
     POST: 'Create todo failed: HTTP:',
     emptyArray: 'API returned an empty array',
     DELETE: 'Delete todo failed: HTTP:',
+    PATCH: 'Update todo failed: HTTP:',
   },
 };

@@ -8,19 +8,51 @@
   background-color: var(--itemBackgroundColor);
   gap: 1rem;
   padding: 0.375rem 0.75rem;
+  margin: 0;
 }
 
-.todo-item div {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-}
-
+.todo-item span,
 .todo-item p {
+  cursor: pointer;
+}
+
+.todo-title input,
+.content-text input,
+.due-date input {
+  padding: 0;
+  padding-block: 0;
+  outline: none;
+  border: none;
+  background-color: var(--itemBackgroundColor);
+}
+
+form.todo-title input
+ {
+  min-width: fit-content;
+  font-size: medium;
+}
+
+.due-date {
   margin: 0 0 0 auto;
   font-size: 0.9rem;
   font-weight: 400;
-  opacity: 0.5;
+  color: var(--secondaryColor);
   min-width: fit-content;
   align-content: center;
+}
+
+
+.content-text {
+  margin: 0;
+  color: var(--secondaryColor);
+  font-size: small;
+}
+
+.content-text input {
+  font-size: small;
+  color: inherit;
+}
+
+.--edit {
+  outline: auto;
 }
