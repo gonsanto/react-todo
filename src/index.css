@@ -11,6 +11,7 @@
   --interfaceColor: #ededed;
   --listColor: #fff;
 
+  --outlineColor: rgba(50,50,50,0.9);
   --errorColor: red;
 
   --borderRadius: 0.32rem;

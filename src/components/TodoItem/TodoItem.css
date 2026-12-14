@@ -2,7 +2,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  text-align: left;
   width: 100%;
   min-height: 2.813rem;
   background-color: var(--itemBackgroundColor);
@@ -19,7 +18,7 @@
   outline: none;
   border: inherit;
   font-size: inherit;
-  width: 38.6rem;
+  width: 100%;
 }
 
 .todo-item button {
@@ -28,6 +27,7 @@
   font-size: inherit;
   width: fit-content;
   background-color: transparent;
+  text-align: left;
 }
 
 .todo-item button:hover {
@@ -37,6 +37,8 @@
 .input-holder {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 
 .todo-title {
@@ -49,7 +51,7 @@ form.todo-title input {
 }
 
 .due-date {
-  margin: 0 0 0 auto;
+  margin: 0 0 0 1.85rem;
   font-size: 0.9rem;
   font-weight: 400;
   color: var(--secondaryColor);
@@ -57,8 +59,8 @@ form.todo-title input {
   align-content: center;
 }
 
-.due-date input {
-  width: inherit;
+form.due-date {
+  margin: 0;
 }
 
 
@@ -69,7 +71,8 @@ form.todo-title input {
 }
 
 .--edit {
-  outline: auto;
+  outline-color: var(--outlineColor);
+  outline-style: solid;
 }
 
 .--invalid {
