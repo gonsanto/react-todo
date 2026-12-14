@@ -29,19 +29,21 @@ const {
     contentInputAriaLabel,
 
     errorMessage,
+    failedTo,
     hasErrorClassName,
 } = constants;
 
 type Props = {
     setTodos?: Dispatch<SetStateAction<Todo[]>>;
     deleteError?: string | null;
+    updateError?: string | null;
 
     action?: (FormData: FormData) => Promise<void>;
     initialTodo?: Todo;
     onCancel?: () => void;
 };
 
-const AddTodoForm = ({ setTodos, deleteError, action, initialTodo }: Props) => {
+const AddTodoForm = ({ setTodos, deleteError, action, initialTodo, updateError }: Props) => {
     const initialValues = initialTodo ? { title: initialTodo.title, due_date: initialTodo.due_date ?? '', content: initialTodo.content }
         : emptyFormValues;
 
@@ -69,7 +71,7 @@ const AddTodoForm = ({ setTodos, deleteError, action, initialTodo }: Props) => {
 
             if (title.length > maxTitleLength) {
                 if (dueDateInPast) return { error: errorMessage.lengthAndDate, values };
-                return { error: errorMessage.lengthError, values }
+                return { error: errorMessage.length, values }
             }
 
             if (dueDateInPast) {
@@ -82,11 +84,15 @@ const AddTodoForm = ({ setTodos, deleteError, action, initialTodo }: Props) => {
                     return { error: null, values: initialValues }
                 } else {
                     const createdTodo = await addTodo({ title, due_date, content });
+                    if (!createdTodo) {
+                        return { error: errorMessage.add, values }
+                    }
                     setTodos!((prev) => [...prev, createdTodo]);
 
                     return { error: null, values: emptyFormValues }; // clear the form and return no error
                 }
             } catch (error) {
+                console.error(failedTo.add, error)
                 return { error: errorMessage.add, values };      // keep the form and return the error
             }
         },
@@ -96,7 +102,7 @@ const AddTodoForm = ({ setTodos, deleteError, action, initialTodo }: Props) => {
     const hasTitleError = !isTypingTitle && (
         formState.error === errorMessage.title ||
         formState.error === errorMessage.inputs ||
-        formState.error === errorMessage.lengthError ||
+        formState.error === errorMessage.length ||
         formState.error === errorMessage.lengthAndDate
     );
 
@@ -108,7 +114,7 @@ const AddTodoForm = ({ setTodos, deleteError, action, initialTodo }: Props) => {
 
     return (
         <form action={formAction}>
-            <ErrorMessage errors={[formState.error, deleteError]} />
+            <ErrorMessage errors={[formState.error, deleteError, updateError]} />
 
             <div
                 className={todoFormInterfaceClassName}>

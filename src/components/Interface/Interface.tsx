@@ -22,6 +22,11 @@ const Interface = ({ initialTodos }: Props) => {
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
   const [deleteError, setDeleteError] = useState<string | null>(null)
 
+  const [updateError, setUpdateError] = useState<string | null>(null)
+
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [hasInvalidEdit, setHasInvalidEdit] = useState(false)
+
   const onDelete = async (formData: FormData) => {
     setDeleteError(null)
 
@@ -40,24 +45,26 @@ const Interface = ({ initialTodos }: Props) => {
   const onToggle = async (id: number, done: boolean) => {
     const updatedDone = !done
 
-    await updateTodo(id, { done: updatedDone })
-
-    setTodos((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, done: updatedDone } : t))
-    );
+    const ok = await updateTodo(id, { done: updatedDone })
+    if (ok) { setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, done: updatedDone } : t))); }
   }
 
   const onUpdate = async (formData: FormData) => {
     const id = getNumber(formData, 'id');
-    const title = getString(formData, titleValueName);
-    const due_date = getStringOrNull(formData, dueDateValueName);
-    const content = getString(formData, contentValueName);
+
+    const updates: Partial<Todo> = {}
+    if (formData.has(titleValueName)) { updates.title = getString(formData, titleValueName); }
+    if (formData.has(dueDateValueName)) { updates.due_date = getStringOrNull(formData, dueDateValueName); }
+    if (formData.has(contentValueName)) { updates.content = getString(formData, contentValueName); }
 
     try {
-      const updatedTodo = await updateTodo(id, { title: title, due_date: due_date, content: content });
-      setTodos((prev) => prev.map((t) => (t.id === id ? updatedTodo : t)));
+      const updatedTodo = await updateTodo(id, updates);
+      setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, ...updatedTodo } : t)));
+      setEditingId(null)
+      setHasInvalidEdit(false)
     } catch (error) {
       console.error(`${failedTo.update} ${error}`);
+      setUpdateError(errorMessage.update)
     }
   }
 
@@ -66,13 +73,20 @@ const Interface = ({ initialTodos }: Props) => {
       <h1>React Todo</h1>
       <div>
         <div className={todoInterfaceClassName}>
-          {<AddTodoForm setTodos={setTodos} deleteError={deleteError} />}
+          {<AddTodoForm setTodos={setTodos} deleteError={deleteError} updateError={updateError} />}
 
           <hr className={dividerClassName} />
           <TodoList todos={todos}
             onDelete={onDelete}
             onToggle={onToggle}
-            onUpdate={onUpdate} />
+            onUpdate={onUpdate}
+            editingId={editingId}
+            setEditingId={setEditingId}
+            hasInvalidEdit={hasInvalidEdit}
+            setHasInvalidEdit={setHasInvalidEdit}
+            updateError={updateError}
+            setUpdateError={setUpdateError}
+          />
         </div>
       </div>
     </section>

@@ -2,28 +2,35 @@ import "./TodoItem.css";
 import type { Todo } from "../../types";
 import DeleteButton from "../DeleteButton/DeleteButton";
 import { constants } from "../../constants";
-import { startTransition, useOptimistic, useState, type KeyboardEvent } from "react";
+import { startTransition, useOptimistic, useState } from "react";
 
 const {
-  todoItemClassName,
-  noDueDateText,
   emptyContentPlaceholder,
-  errorMessage,
-  isEditingClassName,
-  today,
+  isEditing,
+  inputDivClassName,
+  todoItemClassName,
+
+  maxTitleLength,
 
   titleValueName,
-  dueDateValueName,
-  contentValueName,
-
   titleClassName,
-  dueDateClassName,
-  contentClassName,
-  checkboxClassName,
-
   titleAriaLabel,
+
+  noDueDateText,
+  dueDateValueName,
+  dueDateClassName,
   dueDateAriaLabel,
+
+  contentValueName,
+  contentClassName,
   contentAriaLabel,
+
+  checkboxClassName,
+  checkboxAriaLabel,
+
+  errorMessage,
+  updateErrorMessage,
+  failedTo,
 } = constants;
 
 type Props = {
@@ -31,9 +38,16 @@ type Props = {
   onToggle: (id: number, done: boolean) => Promise<void>;
   onDelete: (formData: FormData) => Promise<void>;
   onUpdate: (formData: FormData) => Promise<void>;
+  editingId: number | null;
+  setEditingId: (id: number | null) => void;
+  hasInvalidEdit: boolean;
+  setHasInvalidEdit: (v: boolean) => void
+
+  updateError: string | null;
+  setUpdateError: (error: string | null) => void
 };
 
-export const TodoItem = ({ todo, onDelete, onToggle, onUpdate }: Props) => {
+export const TodoItem = ({ todo, onDelete, onToggle, onUpdate, editingId, setEditingId, hasInvalidEdit, setHasInvalidEdit, updateError, setUpdateError }: Props) => {
   const [editingField, setEditingField] = useState<'title' | 'content' | 'due_date' | null>(null);
 
   const [optimisticIsDone, setOptimisticIsDone] = useOptimistic(
@@ -41,119 +55,156 @@ export const TodoItem = ({ todo, onDelete, onToggle, onUpdate }: Props) => {
     (_, newState: boolean) => newState
   );
 
+  useState
+  const isThisTodoEditing = editingId === todo.id;
+  const today = new Date().toLocaleDateString('en-CA')
+
   const handleToggle = () => {
+    setUpdateError(null)
     startTransition(async () => {
-      setOptimisticIsDone(!optimisticIsDone);
-      await onToggle(todo.id, todo.done);
+      try {
+        setOptimisticIsDone(!optimisticIsDone);
+        await onToggle(todo.id, todo.done);
+      } catch (error) {
+        setOptimisticIsDone(!optimisticIsDone);
+        console.error(failedTo.update, error)
+        setUpdateError(errorMessage.update)
+      }
     });
   };
 
-  // Save on blur
-  const handleSave = (e: React.FocusEvent<HTMLInputElement>) => {
-    const currentValue = e.currentTarget.value.trim()
-    const currentName = e.currentTarget.name
-    
-    if (currentValue === '' && currentName === titleValueName) {
-      console.error(errorMessage.title)
-    } else if (currentValue < today && currentName === dueDateValueName) {
-      console.error(errorMessage.dueDate)
-    } else {
-      console.log(e.target.value)
-      e.currentTarget.form?.requestSubmit();
-    }
+  const onBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    handleSave(e.currentTarget)
+  }
+
+  const editing = (field: 'title' | 'content' | 'due_date') => {
+    if (hasInvalidEdit) return;
+
+    setEditingId(todo.id)
+    setEditingField(field)
+  }
+
+  const stopEditing = () => {
+    if (hasInvalidEdit && editingField === titleValueName) return;
+
+    setEditingId(null)
     setEditingField(null)
-  };
+  }
 
-  const onKeyDown = (e: KeyboardEvent<HTMLInputElement> ) => {
-    if (e.key === 'Enter') {
-      handleSave(e)
-      setEditingField(null)
+  const handleSave = (e: HTMLInputElement | HTMLTextAreaElement) => {
+    const currentValue = e.value.trim()
+    const currentName = e.name
+
+
+    const isTitleEmpty = currentValue === '' && currentName === titleValueName
+    const isTitleTooLong = currentValue.length > 250 && currentName === titleValueName
+    const isNewDateinPast = currentValue !== '' && currentValue < today && currentName === dueDateValueName
+
+    if (isTitleEmpty) {
+      console.error(errorMessage.title)
+      setHasInvalidEdit(true)
+      e.focus()
+      setUpdateError(updateErrorMessage.title)
+      return
     }
-    e.key === 'Escape' && setEditingField(null)
+
+    if (isTitleTooLong) {
+      console.error(errorMessage.length)
+      setHasInvalidEdit(true)
+      e.focus()
+      setUpdateError(updateErrorMessage.length)
+    }
+
+    if (isNewDateinPast) {
+      console.error(errorMessage.dueDate)
+      setHasInvalidEdit(true)
+      setUpdateError(updateErrorMessage.dueDate)
+      return
+    }
+
+    e.form?.requestSubmit()
+    setHasInvalidEdit(false)
+    setUpdateError(null)
+    stopEditing()
   }
 
-  const isInputHidden = (inputName: string, inputValue: string | null) => {
-    if (editingField === inputName || typeof inputValue !== 'string') return null
-    return <input type='hidden' name={inputName} value={inputValue} />
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      handleSave(e.currentTarget)
+    }
+    if (e.key === 'Escape') { stopEditing() }
   }
 
-  const hiddenInputs = (
-    <>
-      <input type="hidden" name="id" value={todo.id} />
-      {isInputHidden(titleValueName, todo.title)}
-      {isInputHidden(contentValueName, todo.content)}
-      {isInputHidden(dueDateValueName, todo.due_date)}
-    </>
-  );
+  const hiddenId = <input type="hidden" name="id" value={todo.id} />;
 
   return (
-    <li className={`${todoItemClassName} ${editingField ? isEditingClassName : ''}`}>
+    <li className={`${todoItemClassName} ${editingField ? isEditing : ''} ${updateError && isThisTodoEditing ? '--invalid' : ''}`}>
+      {/* Checkbox */}
       <input
         type="checkbox"
         className={checkboxClassName}
         checked={optimisticIsDone}
         onChange={handleToggle}
+        aria-label={checkboxAriaLabel}
       />
-
-      <div>
-        {editingField === titleValueName ? (
+      {/* Title */}
+      <div className={inputDivClassName}>
+        {isThisTodoEditing && editingField === titleValueName ? (
           <form action={onUpdate} className={titleClassName} aria-label={titleAriaLabel}>
-            {hiddenInputs}
+            {hiddenId}
             <input
               name={titleValueName}
               defaultValue={todo.title}
+              maxLength={maxTitleLength}
               autoFocus
-
-              onBlur={handleSave}
+              onBlur={onBlur}
               onKeyDown={onKeyDown}
             />
           </form>
         ) : (
-          <span className={titleClassName} onClick={() => setEditingField('title')} aria-label={titleAriaLabel}>
+          <button className={titleClassName} onClick={() => editing('title')} aria-label={titleAriaLabel}>
             {todo.title}
-          </span>
+          </button>
         )}
-        {editingField === contentValueName ? (
+        {/* Content */}
+        {isThisTodoEditing && editingField === contentValueName ? (
           <form action={onUpdate} className={contentClassName} aria-label={contentAriaLabel}>
-            {hiddenInputs}
+            {hiddenId}
             <input
               name={contentValueName}
               defaultValue={todo.content}
               placeholder={emptyContentPlaceholder}
               autoFocus
-
-              onBlur={handleSave}
+              onBlur={onBlur}
               onKeyDown={onKeyDown}
             />
           </form>
         ) : (
-          <p
-            onClick={() => setEditingField('content')}
-            className={contentClassName}
-            aria-label={contentAriaLabel}
-          >
+          <button onClick={() => editing('content')} className={contentClassName} aria-label={contentAriaLabel}>
             {todo.content || emptyContentPlaceholder}
-          </p>
+          </button>
         )}
       </div>
-      {editingField === dueDateValueName ? (
+      {/* Due date */}
+      {isThisTodoEditing && editingField === dueDateValueName ? (
         <form action={onUpdate} className={dueDateClassName} aria-label={dueDateAriaLabel}>
-          {hiddenInputs}
+          {hiddenId}
           <input
             type="date"
             name={dueDateValueName}
             aria-label={dueDateAriaLabel}
             defaultValue={todo.due_date || ''}
+            min={today}
             autoFocus
-
-            onBlur={handleSave}
+            onBlur={onBlur}
             onKeyDown={onKeyDown}
           />
         </form>
       ) : (
-        <p className={dueDateClassName} onClick={() => setEditingField('due_date')} aria-label={dueDateAriaLabel}>
+        <button className={dueDateClassName} onClick={() => editing('due_date')} aria-label={dueDateAriaLabel}>
           {todo.due_date ? todo.due_date : noDueDateText}
-        </p>
+        </button>
       )}
 
       <form action={onDelete}>

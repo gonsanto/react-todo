@@ -9,11 +9,30 @@ const { noTaskText, noTaskClassName, todoListClassName } = constants;
 type Props = {
   todos: Todo[] | null;
   onDelete: (formData: FormData) => Promise<void>
-  onToggle: (id: number, done: boolean) => Promise<void>
+  onToggle: (id: number, done: boolean) => Promise<void>  
   onUpdate: (formData: FormData) => Promise<void>
+
+  editingId: number | null;
+  setEditingId: (id: number | null) => void
+  hasInvalidEdit: boolean;
+  setHasInvalidEdit: (valid: boolean) => void
+
+  updateError: string | null;
+  setUpdateError: (error: string | null) => void
 };
 
-const TodoList = ({ todos, onDelete, onToggle, onUpdate }: Props) => {
+const TodoList = ({
+  todos,
+  onDelete,
+  onToggle,
+  onUpdate,
+  editingId,
+  setEditingId,
+  hasInvalidEdit,
+  setHasInvalidEdit,
+  updateError,
+  setUpdateError
+}: Props) => {
   if (todos === null) {
     return <p className={noTaskClassName}>{noTaskText}</p>;
   }
@@ -31,6 +50,13 @@ const TodoList = ({ todos, onDelete, onToggle, onUpdate }: Props) => {
           onDelete={onDelete}
           onToggle={onToggle}
           onUpdate={onUpdate}
+          editingId={editingId}
+          setEditingId={setEditingId}
+          hasInvalidEdit={hasInvalidEdit}
+          setHasInvalidEdit={setHasInvalidEdit}
+          updateError={updateError}
+          setUpdateError={setUpdateError}
+
         />
       ))}
     </ul>

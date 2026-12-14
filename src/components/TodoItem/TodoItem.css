@@ -11,25 +11,41 @@
   margin: 0;
 }
 
-.todo-item span,
-.todo-item p {
-  cursor: pointer;
-}
-
 .todo-title input,
 .content-text input,
 .due-date input {
   padding: 0;
   padding-block: 0;
   outline: none;
-  border: none;
-  background-color: var(--itemBackgroundColor);
+  border: inherit;
+  font-size: inherit;
+  width: 38.6rem;
 }
 
-form.todo-title input
- {
-  min-width: fit-content;
+.todo-item button {
+  cursor: pointer;
+  border: none;
+  font-size: inherit;
+  width: fit-content;
+  background-color: transparent;
+}
+
+.todo-item button:hover {
+  background-color: inherit;
+}
+
+.input-holder {
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-title {
   font-size: medium;
+}
+
+form.todo-title input {
+  min-width: fit-content;
+  font-size: inherit;
 }
 
 .due-date {
@@ -41,18 +57,22 @@ form.todo-title input
   align-content: center;
 }
 
+.due-date input {
+  width: inherit;
+}
+
 
 .content-text {
   margin: 0;
   color: var(--secondaryColor);
-  font-size: small;
-}
-
-.content-text input {
-  font-size: small;
-  color: inherit;
+  font-size: inherit;
 }
 
 .--edit {
   outline: auto;
+}
+
+.--invalid {
+  outline-color: red;
+  outline-style: solid
 }

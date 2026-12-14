@@ -1,6 +1,5 @@
 export const constants = {
   maxTitleLength: 250,
-  today: new Date().toLocaleDateString('en-CA'),
 
   fetchUrl: 'https://api.todos.in.jt-lab.ch/todos',
   jsonApplication: 'application/json',
@@ -14,11 +13,12 @@ export const constants = {
   todoInterfaceClassName: 'todo-interface',
 
   noTaskClassName: 'no-task',
+
   dividerClassName: 'divider',
 
   errorBoundaryClassName: 'todos-load--error',
-
   errorBoundaryFallback: 'Failed to load todos.',
+
   suspenseFallback: 'Loading todos...',
 
   // Spinner
@@ -37,26 +37,26 @@ export const constants = {
   todoFormInterfaceClassName: 'input-interface',
   todoFormClassName: 'todo-form',
 
-  titleInputClassName: 'title-input',
-  dueDateInputClassName: 'due-date-input',
-  contentInputClassName: 'content-input',
-
-  titleInputPlaceholder: 'Enter task title..',
-  contentInputPlaceholder: 'Add details (optional)',
-
   titleInputAriaLabel: 'text input',
-  dueDateInputAriaLabel: 'date input',
-  contentInputAriaLabel: 'task description',
+  titleInputClassName: 'title-input',
+  titleInputPlaceholder: 'Enter task title..',
 
   noDueDateText: 'no due date',
+  dueDateInputAriaLabel: 'date input',
+  dueDateInputClassName: 'due-date-input',
+  
+  contentInputAriaLabel: 'task details',
+  contentInputClassName: 'content-input',
+  contentInputPlaceholder: 'Add details (optional)',
+
 
   // AddButton
 
-  addButtonClassName: 'add-button',
-  addButtonAriaLabel: 'add todo button',
   addButtonText: 'Add',
-  addButtonPendingText: 'Saving...',
-
+  addButtonPendingText: 'Saving',
+  addButtonClassName: 'add-button',
+  addButtonAriaLabel: 'add new todo button',
+  
   // TodoList
   todoListClassName: 'todo-list',
 
@@ -64,21 +64,25 @@ export const constants = {
 
 
   // TodoItem
+  isEditing: '--edit',
+  isInvalid: '--invalid',
   todoItemClassName: 'todo-item',
-  isEditingClassName: '--edit',
+  inputDivClassName: 'input-holder',
 
   titleValueName: 'title',
-  dueDateValueName: 'due_date',
-  contentValueName: 'content',
-
   titleClassName: 'todo-title',
-  dueDateClassName: 'due-date',
-  contentClassName: 'content-text',
-  checkboxClassName: 'checkbox',
-
   titleAriaLabel: 'task title',
+  
+  dueDateValueName: 'due_date',
+  dueDateClassName: 'due-date',
   dueDateAriaLabel: 'task due date',
+
+  contentValueName: 'content',
+  contentClassName: 'content-text',
   contentAriaLabel: 'task details',
+
+  checkboxClassName: 'checkbox',
+  checkboxAriaLabel: 'Mark task as done/undone',
 
   emptyContentPlaceholder: 'Add details...',
 
@@ -93,25 +97,35 @@ export const constants = {
     title: 'Title is required !',
     dueDate: 'Due date cannot be in the past !',
     inputs: 'Title is required ! Due date cannot be in the past !',
-    lengthError: 'Title is too long (max 250 characters) !',
+    length: 'Title is too long (max 250 characters) !',
     lengthAndDate: 'Title is too long (max 250 characters) ! Due date cannot be in the past !',
 
     add: 'Could not add todo to the server.',
     load: 'Could not load todos from the server.',
+    update: 'Could not update todo to the server.',
     delete: 'Could not delete todos from the server.',
   },
 
+  updateErrorMessage: {
+    title: 'The new title cannot be empty !',
+    dueDate: 'The new due date cannot be in the past !',
+    checkbox: 'The task state could not be changed.',
+    length: ' ',
+  },
+
   failedTo: {
-    load: 'Failed to load todos from the server:',
     add: 'Failed to add todos to the server:',
-    delete: 'Failed to delete todo:',
+    load: 'Failed to load todos from the server:',
     update: 'Failed to update todo:',
+    delete: 'Failed to delete todo:',
   },
 
   api: {
     POST: 'Create todo failed: HTTP:',
-    emptyArray: 'API returned an empty array',
-    DELETE: 'Delete todo failed: HTTP:',
+    GET: 'Load todos failed: HTTP:',
     PATCH: 'Update todo failed: HTTP:',
+    DELETE: 'Delete todo failed: HTTP:',
+
+    emptyArray: 'API returned an empty array',
   },
 };
