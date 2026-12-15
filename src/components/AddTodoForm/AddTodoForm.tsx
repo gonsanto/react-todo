@@ -12,7 +12,6 @@ import { constants } from '../../constants';
 import { getString, getStringOrNull } from '../../formData';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
 const {
-    emptyValue,
     maxTitleLength,
 
     todoFormInterfaceClassName,
@@ -30,24 +29,30 @@ const {
     contentInputAriaLabel,
 
     errorMessage,
+    failedTo,
     hasErrorClassName,
 } = constants;
 
 type Props = {
-    setTodos: Dispatch<SetStateAction<Todo[]>>;
-    deleteError: string | null;
+    setTodos?: Dispatch<SetStateAction<Todo[]>>;
+    deleteError?: string | null;
+    updateError?: string | null;
+
+    action?: (FormData: FormData) => Promise<void>;
+    initialTodo?: Todo;
+    onCancel?: () => void;
 };
 
-const AddTodoForm = ({ setTodos, deleteError }: Props) => {
+const AddTodoForm = ({ setTodos, deleteError, action, initialTodo, updateError }: Props) => {
+    const initialValues = initialTodo ? { title: initialTodo.title, due_date: initialTodo.due_date ?? '', content: initialTodo.content }
+        : emptyFormValues;
+
     const today = new Date().toLocaleDateString('en-CA');
 
     const [isTypingTitle, setIsTypingTitle] = useState(false)
     const [isTypingDate, setIsTypingDate] = useState(false)
 
-    const [formState, formAction, isPending] = useActionState<
-        FormState,
-        FormData
-    >(
+    const [formState, formAction, isPending] = useActionState<FormState, FormData>(
         async (_previousState, formData) => {
             setIsTypingTitle(false)
             setIsTypingDate(false)
@@ -57,7 +62,7 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
             const content = getString(formData, 'content');
 
             const dueDateInPast = due_date && due_date < today
-            const values = { title, due_date: due_date ?? emptyValue, content };
+            const values = { title, due_date: due_date ?? '', content };
 
             if (!title) {
                 if (dueDateInPast) return { error: errorMessage.inputs, values }
@@ -66,7 +71,7 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
 
             if (title.length > maxTitleLength) {
                 if (dueDateInPast) return { error: errorMessage.lengthAndDate, values };
-                return { error: errorMessage.lengthError, values }
+                return { error: errorMessage.length, values }
             }
 
             if (dueDateInPast) {
@@ -74,21 +79,30 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
             }
 
             try {
-                const createdTodo = await addTodo({ title, due_date, content });
-                setTodos((prev) => [...prev, createdTodo]);
+                if (action) {
+                    await action(formData)
+                    return { error: null, values: initialValues }
+                } else {
+                    const createdTodo = await addTodo({ title, due_date, content });
+                    if (!createdTodo) {
+                        return { error: errorMessage.add, values }
+                    }
+                    setTodos!((prev) => [...prev, createdTodo]);
 
-                return { error: null, values: emptyFormValues }; // clear the form and return no error
+                    return { error: null, values: emptyFormValues }; // clear the form and return no error
+                }
             } catch (error) {
-                return { error: errorMessage.add, values }; // keep the form and return the error
+                console.error(failedTo.add, error)
+                return { error: errorMessage.add, values };      // keep the form and return the error
             }
         },
-        { error: null, values: emptyFormValues },
+        { error: null, values: initialValues },
     );
 
     const hasTitleError = !isTypingTitle && (
         formState.error === errorMessage.title ||
         formState.error === errorMessage.inputs ||
-        formState.error === errorMessage.lengthError ||
+        formState.error === errorMessage.length ||
         formState.error === errorMessage.lengthAndDate
     );
 
@@ -100,13 +114,13 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
 
     return (
         <form action={formAction}>
-            <ErrorMessage errors={[formState.error, deleteError]} />
+            <ErrorMessage errors={[formState.error, deleteError, updateError]} />
 
             <div
                 className={todoFormInterfaceClassName}>
                 <div className={todoFormClassName}>
                     <input
-                        className={`${titleInputClassName} ${hasTitleError ? hasErrorClassName : emptyValue}`}
+                        className={`${titleInputClassName} ${hasTitleError ? hasErrorClassName : ''}`}
                         placeholder={titleInputPlaceholder}
                         name={'title'}
 
@@ -118,7 +132,7 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
                     />
                     <input
                         type="date"
-                        className={`${dueDateInputClassName} ${hasDateError ? hasErrorClassName : emptyValue}`}
+                        className={`${dueDateInputClassName} ${hasDateError ? hasErrorClassName : ''}`}
                         name={'due_date'}
 
                         disabled={isPending}
@@ -128,7 +142,12 @@ const AddTodoForm = ({ setTodos, deleteError }: Props) => {
 
                         onChange={(e) => { setIsTypingDate(e.target.value >= today) }}
                     />
-                    <AddButton />
+                    {initialTodo ? (
+                        <button type="submit" disabled={isPending}>Save</button>
+                    ) : (
+                        <AddButton />
+                    )}
+
                 </div>
                 <textarea
                     className={contentInputClassName}

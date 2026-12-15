@@ -1,9 +1,6 @@
-import { constants } from './constants';
-const { emptyValue } = constants;
-
 export function getString(formData: FormData, key: string): string {
   const value = formData.get(key);
-  return typeof value === 'string' ? value.trim() : emptyValue;
+  return typeof value === 'string' ? value.trim() : '';
 }
 
 export function getStringOrNull(
@@ -12,5 +9,11 @@ export function getStringOrNull(
 ): string | null {
   const value = formData.get(key);
   if (typeof value !== 'string') return null;
-  return value === emptyValue ? null : value;
+  return value === '' ? null : value;
 }
+
+export function getNumber(formData: FormData, key: string): number {
+  const rawValue = formData.get(key);
+  const value = Number(rawValue)
+  return value
+ }
