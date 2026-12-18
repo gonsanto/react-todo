@@ -28,7 +28,6 @@ export const constants = {
   overlayClassName: 'overlay',
   spinnerClassName: 'spinner',
 
-
   // ErrorMessage
 
   // AddTodoForm
@@ -50,7 +49,6 @@ export const constants = {
   contentInputAriaLabel: 'task details',
   contentInputClassName: 'content-input',
   contentInputPlaceholder: 'Add details (optional)',
-
 
   // AddButton
 
@@ -111,7 +109,8 @@ export const constants = {
     dueDate: 'Due date cannot be in the past !',
     inputs: 'Title is required ! Due date cannot be in the past !',
     length: 'Title is too long (max 250 characters) !',
-    lengthAndDate: 'Title is too long (max 250 characters) ! Due date cannot be in the past !',
+    lengthAndDate:
+      'Title is too long (max 250 characters) ! Due date cannot be in the past !',
 
     add: 'Could not add todo to the server.',
     load: 'Could not load todos from the server.',

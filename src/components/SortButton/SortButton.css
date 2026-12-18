@@ -11,3 +11,7 @@
     border: none;
     font-size: medium;
 }
+
+.sort-button:has(select:focus-visible) {
+    outline: 1px auto
+}
