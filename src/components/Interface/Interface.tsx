@@ -43,6 +43,11 @@ const Interface = ({ initialTodos }: Props) => {
   const [filter, setFilter] = useState<FilterBy>('none');
   const visibleTodos = sortTodos(filterTodos(todos, filter), sort);
 
+  const [updateError, setUpdateError] = useState<string | null>(null)
+
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [hasInvalidEdit, setHasInvalidEdit] = useState(false)
+
   const onDelete = async (formData: FormData) => {
     setDeleteError(null);
 
@@ -95,6 +100,32 @@ const Interface = ({ initialTodos }: Props) => {
       setUpdateError(errorMessage.update);
     }
   };
+
+  const onToggle = async (id: number, done: boolean) => {
+    const updatedDone = !done
+
+    const ok = await updateTodo(id, { done: updatedDone })
+    if (ok) { setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, done: updatedDone } : t))); }
+  }
+
+  const onUpdate = async (formData: FormData) => {
+    const id = getNumber(formData, 'id');
+
+    const updates: Partial<Todo> = {}
+    if (formData.has(titleValueName)) { updates.title = getString(formData, titleValueName); }
+    if (formData.has(dueDateValueName)) { updates.due_date = getStringOrNull(formData, dueDateValueName); }
+    if (formData.has(contentValueName)) { updates.content = getString(formData, contentValueName); }
+
+    try {
+      const updatedTodo = await updateTodo(id, updates);
+      setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, ...updatedTodo } : t)));
+      setEditingId(null)
+      setHasInvalidEdit(false)
+    } catch (error) {
+      console.error(`${failedTo.update} ${error}`);
+      setUpdateError(errorMessage.update)
+    }
+  }
 
   return (
     <section>
