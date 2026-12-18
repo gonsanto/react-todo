@@ -1,0 +1,13 @@
+.sort-button {
+    width: fit-content;
+    text-align: center;
+    font-size: medium;
+    padding: 7px 13px;
+    border: 0.15rem solid var(--borderColor);
+    border-radius: var(--borderRadius);
+}
+
+.sort-button select {
+    border: none;
+    font-size: medium;
+}

@@ -16,6 +16,8 @@ export const constants = {
 
   dividerClassName: 'divider',
 
+  filterAndSortHolder: 'filter-sort-holder',
+
   errorBoundaryClassName: 'todos-load--error',
   errorBoundaryFallback: 'Failed to load todos.',
 
@@ -44,7 +46,7 @@ export const constants = {
   noDueDateText: 'no due date',
   dueDateInputAriaLabel: 'date input',
   dueDateInputClassName: 'due-date-input',
-  
+
   contentInputAriaLabel: 'task details',
   contentInputClassName: 'content-input',
   contentInputPlaceholder: 'Add details (optional)',
@@ -56,12 +58,23 @@ export const constants = {
   addButtonPendingText: 'Saving',
   addButtonClassName: 'add-button',
   addButtonAriaLabel: 'add new todo button',
-  
+
   // TodoList
   todoListClassName: 'todo-list',
 
   noTaskText: 'Add a new task to start your todo list.',
 
+  // SortBUtton
+
+  sortButtonText: 'Sort: ',
+  sortButtonClassName: 'sort-button',
+  sortButtonAriaLabel: 'Change sorting order of tasks',
+
+  //FilterButton
+
+  filterButtonText: 'Filter: ',
+  filterButtonClassName: 'filter-button',
+  filterButtonAriaLabel: 'Change filtering order of tasks',
 
   // TodoItem
   isEditing: '--edit',
@@ -72,7 +85,7 @@ export const constants = {
   titleValueName: 'title',
   titleClassName: 'todo-title',
   titleAriaLabel: 'task title',
-  
+
   dueDateValueName: 'due_date',
   dueDateClassName: 'due-date',
   dueDateAriaLabel: 'task due date',

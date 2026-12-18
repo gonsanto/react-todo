@@ -1,17 +1,23 @@
 import './Interface.css';
 import type { Todo } from '../../types';
+import type { SortBy } from '../../sortTodos';
+import type { FilterBy } from '../../filterTodos'
 
 import { useState } from 'react';
 
 import AddTodoForm from '../AddTodoForm/AddTodoForm';
 import TodoList from '../TodoList/TodoList';
+import SortButton from '../SortButton/SortButton';
+import FilterButton from '../FilterButton/FilterButton';
 
 import { constants } from '../../constants';
+import { sortTodos } from '../../sortTodos';
+import { filterTodos } from '../../filterTodos'
 import { deleteTodo, updateTodo } from '../../todoApi';
 import { getNumber, getString, getStringOrNull } from '../../formData';
 const {
   todoInterfaceClassName, dividerClassName, failedTo, errorMessage,
-  titleValueName, dueDateValueName, contentValueName
+  titleValueName, dueDateValueName, contentValueName, filterAndSortHolder
 } = constants;
 
 type Props = {
@@ -26,6 +32,10 @@ const Interface = ({ initialTodos }: Props) => {
 
   const [editingId, setEditingId] = useState<number | null>(null);
   const [hasInvalidEdit, setHasInvalidEdit] = useState(false)
+
+  const [sort, setSort] = useState<SortBy>('none');
+  const [filter, setFilter] = useState<FilterBy>('none')
+  const visibleTodos = sortTodos(filterTodos(todos, filter), sort);
 
   const onDelete = async (formData: FormData) => {
     setDeleteError(null)
@@ -76,7 +86,13 @@ const Interface = ({ initialTodos }: Props) => {
           {<AddTodoForm setTodos={setTodos} deleteError={deleteError} updateError={updateError} />}
 
           <hr className={dividerClassName} />
-          <TodoList todos={todos}
+
+          <div className={filterAndSortHolder}><SortButton sort={sort} onSortChange={setSort} />
+            <FilterButton filter={filter} onFilterChange={setFilter} />
+          </div>
+
+          <TodoList
+            todos={visibleTodos}
             onDelete={onDelete}
             onToggle={onToggle}
             onUpdate={onUpdate}
