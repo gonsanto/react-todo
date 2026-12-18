@@ -1,0 +1,17 @@
+.filter-button {
+    width: fit-content;
+    text-align: center;
+    font-size: medium;
+    padding: 7px 13px;
+    border: 0.15rem solid var(--borderColor);
+    border-radius: var(--borderRadius);
+}
+
+.filter-button select {
+    border: none;
+    font-size: medium;
+}
+
+.filter-button:has(select:focus-visible) {
+    outline: 1px auto
+}

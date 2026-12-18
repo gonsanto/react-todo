@@ -16,6 +16,8 @@ export const constants = {
 
   dividerClassName: 'divider',
 
+  filterAndSortHolder: 'filter-sort-holder',
+
   errorBoundaryClassName: 'todos-load--error',
   errorBoundaryFallback: 'Failed to load todos.',
 
@@ -25,7 +27,6 @@ export const constants = {
 
   overlayClassName: 'overlay',
   spinnerClassName: 'spinner',
-
 
   // ErrorMessage
 
@@ -44,11 +45,10 @@ export const constants = {
   noDueDateText: 'no due date',
   dueDateInputAriaLabel: 'date input',
   dueDateInputClassName: 'due-date-input',
-  
+
   contentInputAriaLabel: 'task details',
   contentInputClassName: 'content-input',
   contentInputPlaceholder: 'Add details (optional)',
-
 
   // AddButton
 
@@ -56,12 +56,23 @@ export const constants = {
   addButtonPendingText: 'Saving',
   addButtonClassName: 'add-button',
   addButtonAriaLabel: 'add new todo button',
-  
+
   // TodoList
   todoListClassName: 'todo-list',
 
   noTaskText: 'Add a new task to start your todo list.',
 
+  // SortBUtton
+
+  sortButtonText: 'Sort: ',
+  sortButtonClassName: 'sort-button',
+  sortButtonAriaLabel: 'Change sorting order of tasks',
+
+  //FilterButton
+
+  filterButtonText: 'Filter: ',
+  filterButtonClassName: 'filter-button',
+  filterButtonAriaLabel: 'Change filtering order of tasks',
 
   // TodoItem
   isEditing: '--edit',
@@ -72,7 +83,7 @@ export const constants = {
   titleValueName: 'title',
   titleClassName: 'todo-title',
   titleAriaLabel: 'task title',
-  
+
   dueDateValueName: 'due_date',
   dueDateClassName: 'due-date',
   dueDateAriaLabel: 'task due date',
@@ -98,7 +109,8 @@ export const constants = {
     dueDate: 'Due date cannot be in the past !',
     inputs: 'Title is required ! Due date cannot be in the past !',
     length: 'Title is too long (max 250 characters) !',
-    lengthAndDate: 'Title is too long (max 250 characters) ! Due date cannot be in the past !',
+    lengthAndDate:
+      'Title is too long (max 250 characters) ! Due date cannot be in the past !',
 
     add: 'Could not add todo to the server.',
     load: 'Could not load todos from the server.',
