@@ -58,7 +58,7 @@ const Interface = ({ initialTodos }: Props) => {
     }
   };
 
-  const onToggle = async (id: number, done: boolean) => {SD
+  const onToggle = async (id: number, done: boolean) => {
     const updatedDone = !done;
 
     const ok = await updateTodo(id, { done: updatedDone });
