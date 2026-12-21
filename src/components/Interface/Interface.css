@@ -21,3 +21,15 @@
   margin: 1.875rem 0;
   width: 100%;
 }
+
+.filter-sort-holder {
+  width: 100%;
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-sort-holder select:focus-visible {
+  outline: none;
+}
+
